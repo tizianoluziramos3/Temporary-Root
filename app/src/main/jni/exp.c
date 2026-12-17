@@ -268,20 +268,6 @@ asm(
     ".section .rodata\n"
     ".global temproot_ko_12_5_10_start\n.global temproot_ko_12_5_10_end\n"
     "temproot_ko_12_5_10_start:\n.incbin \"ko/temproot-android12-5.10.ko\"\ntemproot_ko_12_5_10_end:\n"
-    ".global temproot_ko_13_5_10_start\n.global temproot_ko_13_5_10_end\n"
-    "temproot_ko_13_5_10_start:\n.incbin \"ko/temproot-android13-5.10.ko\"\ntemproot_ko_13_5_10_end:\n"
-    ".global temproot_ko_13_5_15_start\n.global temproot_ko_13_5_15_end\n"
-    "temproot_ko_13_5_15_start:\n.incbin \"ko/temproot-android13-5.15.ko\"\ntemproot_ko_13_5_15_end:\n"
-    ".global temproot_ko_14_5_15_start\n.global temproot_ko_14_5_15_end\n"
-    "temproot_ko_14_5_15_start:\n.incbin \"ko/temproot-android14-5.15.ko\"\ntemproot_ko_14_5_15_end:\n"
-    ".global temproot_ko_14_6_1_start\n.global temproot_ko_14_6_1_end\n"
-    "temproot_ko_14_6_1_start:\n.incbin \"ko/temproot-android14-6.1.ko\"\ntemproot_ko_14_6_1_end:\n"
-    ".global temproot_ko_15_6_6_start\n.global temproot_ko_15_6_6_end\n"
-    "temproot_ko_15_6_6_start:\n.incbin \"ko/temproot-android15-6.6.ko\"\ntemproot_ko_15_6_6_end:\n"
-    ".global temproot_ko_16_6_12_start\n.global temproot_ko_16_6_12_end\n"
-    "temproot_ko_16_6_12_start:\n.incbin \"ko/temproot-android16-6.12.ko\"\ntemproot_ko_16_6_12_end:\n"
-    ".global temproot_ko_17_6_18_start\n.global temproot_ko_17_6_18_end\n"
-    "temproot_ko_17_6_18_start:\n.incbin \"ko/temproot-android17-6.18.ko\"\ntemproot_ko_17_6_18_end:\n"
 );
 
 asm(
@@ -291,13 +277,6 @@ asm(
 );
 
 extern char temproot_ko_12_5_10_start[], temproot_ko_12_5_10_end[];
-extern char temproot_ko_13_5_10_start[], temproot_ko_13_5_10_end[];
-extern char temproot_ko_13_5_15_start[], temproot_ko_13_5_15_end[];
-extern char temproot_ko_14_5_15_start[], temproot_ko_14_5_15_end[];
-extern char temproot_ko_14_6_1_start[],  temproot_ko_14_6_1_end[];
-extern char temproot_ko_15_6_6_start[],  temproot_ko_15_6_6_end[];
-extern char temproot_ko_16_6_12_start[], temproot_ko_16_6_12_end[];
-extern char temproot_ko_17_6_18_start[], temproot_ko_17_6_18_end[];
 extern char splice_helper_start[], splice_helper_end[];
 
 /* GhostSam dfr_lkm modules (prebuilt, see ko/dfr_lkm-NOTICE.md): used on
@@ -307,29 +286,8 @@ asm(
     ".section .rodata\n"
     ".global dfrko_12_5_10_start\n.global dfrko_12_5_10_end\n"
     "dfrko_12_5_10_start:\n.incbin \"ko/dfr_lkm-android12-5.10.ko\"\ndfrko_12_5_10_end:\n"
-    ".global dfrko_13_5_10_start\n.global dfrko_13_5_10_end\n"
-    "dfrko_13_5_10_start:\n.incbin \"ko/dfr_lkm-android13-5.10.ko\"\ndfrko_13_5_10_end:\n"
-    ".global dfrko_13_5_15_start\n.global dfrko_13_5_15_end\n"
-    "dfrko_13_5_15_start:\n.incbin \"ko/dfr_lkm-android13-5.15.ko\"\ndfrko_13_5_15_end:\n"
-    ".global dfrko_14_5_15_start\n.global dfrko_14_5_15_end\n"
-    "dfrko_14_5_15_start:\n.incbin \"ko/dfr_lkm-android14-5.15.ko\"\ndfrko_14_5_15_end:\n"
-    ".global dfrko_14_6_1_start\n.global dfrko_14_6_1_end\n"
-    "dfrko_14_6_1_start:\n.incbin \"ko/dfr_lkm-android14-6.1.ko\"\ndfrko_14_6_1_end:\n"
-    ".global dfrko_15_6_6_start\n.global dfrko_15_6_6_end\n"
-    "dfrko_15_6_6_start:\n.incbin \"ko/dfr_lkm-android15-6.6.ko\"\ndfrko_15_6_6_end:\n"
-    ".global dfrko_16_6_12_start\n.global dfrko_16_6_12_end\n"
-    "dfrko_16_6_12_start:\n.incbin \"ko/dfr_lkm-android16-6.12.ko\"\ndfrko_16_6_12_end:\n"
-    ".global dfrko_17_6_18_start\n.global dfrko_17_6_18_end\n"
-    "dfrko_17_6_18_start:\n.incbin \"ko/dfr_lkm-android17-6.18.ko\"\ndfrko_17_6_18_end:\n"
 );
 extern char dfrko_12_5_10_start[], dfrko_12_5_10_end[];
-extern char dfrko_13_5_10_start[], dfrko_13_5_10_end[];
-extern char dfrko_13_5_15_start[], dfrko_13_5_15_end[];
-extern char dfrko_14_5_15_start[], dfrko_14_5_15_end[];
-extern char dfrko_14_6_1_start[],  dfrko_14_6_1_end[];
-extern char dfrko_15_6_6_start[],  dfrko_15_6_6_end[];
-extern char dfrko_16_6_12_start[], dfrko_16_6_12_end[];
-extern char dfrko_17_6_18_start[], dfrko_17_6_18_end[];
 
 static int      g_dfr;        /* 1 = load GhostSam dfr_lkm with module params */
 static int      g_soft_reboot;
@@ -342,20 +300,6 @@ static const struct KoImage *select_ko_image(int andr, int major, int minor) {
     static const struct KoImage imgs[] = {
         {12, 5, 10, temproot_ko_12_5_10_start, temproot_ko_12_5_10_end,
                     dfrko_12_5_10_start,       dfrko_12_5_10_end},
-        {13, 5, 10, temproot_ko_13_5_10_start, temproot_ko_13_5_10_end,
-                    dfrko_13_5_10_start,       dfrko_13_5_10_end},
-        {13, 5, 15, temproot_ko_13_5_15_start, temproot_ko_13_5_15_end,
-                    dfrko_13_5_15_start,       dfrko_13_5_15_end},
-        {14, 5, 15, temproot_ko_14_5_15_start, temproot_ko_14_5_15_end,
-                    dfrko_14_5_15_start,       dfrko_14_5_15_end},
-        {14, 6,  1, temproot_ko_14_6_1_start,  temproot_ko_14_6_1_end,
-                    dfrko_14_6_1_start,        dfrko_14_6_1_end},
-        {15, 6,  6, temproot_ko_15_6_6_start,  temproot_ko_15_6_6_end,
-                    dfrko_15_6_6_start,        dfrko_15_6_6_end},
-        {16, 6, 12, temproot_ko_16_6_12_start, temproot_ko_16_6_12_end,
-                    dfrko_16_6_12_start,       dfrko_16_6_12_end},
-        {17, 6, 18, temproot_ko_17_6_18_start, temproot_ko_17_6_18_end,
-                    dfrko_17_6_18_start,       dfrko_17_6_18_end},
     };
     const struct KoImage *fb = NULL;
     for (size_t i = 0; i < sizeof(imgs)/sizeof(imgs[0]); i++) {

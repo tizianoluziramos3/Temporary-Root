@@ -19,11 +19,6 @@ public final class DirtyFragStrategy implements VulnerabilityStrategy {
     // Keep in sync with app/src/main/jni/ko/ and CMakeLists.txt.
     private static final String[][] SUPPORTED_LKMS = {
             {"12", "5.10"},
-            {"13", "5.10"}, {"13", "5.15"},
-            {"14", "5.15"}, {"14", "6.1"},
-            {"15", "6.6"},
-            {"16", "6.12"},
-            {"17", "6.18"},
     };
 
     @Override

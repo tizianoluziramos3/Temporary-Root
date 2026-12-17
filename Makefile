@@ -7,14 +7,7 @@ ABI       := arm64-v8a
 ENGINE    := podman
 
 KMIS :=        \
-    android12-5.10  \
-    android13-5.10  \
-    android13-5.15  \
-    android14-5.15  \
-    android14-6.1   \
-    android15-6.6   \
-    android16-6.12  \
-    android17-6.18
+    android12-5.10
 
 DDK_WF      := .github/workflows/build.yml
 

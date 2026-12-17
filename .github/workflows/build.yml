@@ -9,79 +9,38 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-lkms:
-    name: LKMs / ${{ matrix.kmi }}
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        kmi:
-          - android12-5.10
-          - android13-5.10
-          - android13-5.15
-          - android14-5.15
-          - android14-6.1
-          - android15-6.6
-          - android16-6.12
-          - android17-6.18
-    container:
-      image: ghcr.io/ylarod/ddk-min:${{ matrix.kmi }}-20260828
-      options: --privileged
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Build temproot.ko
-        run: |
-          cd lkm
-          make -j$(nproc)
-          llvm-objcopy --strip-unneeded \
-            -R .comment -R .note.gnu.build-id -R .note.gnu.property \
-            -R .note.Linux -R .note.GNU-stack \
-            -R .BTF -R .BTF.base -R .llvm_addrsig \
-            -R .hyp.text -R .hyp.bss -R .hyp.rodata -R .hyp.event_ids \
-            -R .hyp.patchable_function_entries -R .hyp.data temproot.ko
-          mkdir -p $GITHUB_WORKSPACE/out
-          cp temproot.ko $GITHUB_WORKSPACE/out/temproot-${{ matrix.kmi }}.ko
-          make clean
-
-      - name: Upload temproot.ko
-        uses: actions/upload-artifact@v7
-        with:
-          name: temproot-lkm-${{ matrix.kmi }}
-          path: out/temproot-${{ matrix.kmi }}.ko
-
-  build-temproot:
-    needs: build-lkms
+  build-android12:
+    name: Android 12 APK
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
 
-      - name: Download Temporary Root LKMs
-        uses: actions/download-artifact@v7
-        with:
-          pattern: temproot-lkm-*
-          merge-multiple: true
-          path: app/src/main/jni/ko/
+      - name: Build Android 12 LKM
+        run: |
+          set -euo pipefail
+          mkdir -p app/src/main/jni/ko
+          docker run --rm --privileged --pid=host --network=none \
+            -v "$GITHUB_WORKSPACE:/proj" \
+            -e KMI=android12-5.10 \
+            ghcr.io/ylarod/ddk-min:android12-5.10-20260828 \
+            bash -c 'set -e; cd /proj/lkm; make -j$(nproc); llvm-objcopy --strip-unneeded \
+              -R .comment -R .note.gnu.build-id -R .note.gnu.property \
+              -R .note.Linux -R .note.GNU-stack -R .BTF -R .BTF.base \
+              -R .llvm_addrsig -R .hyp.text -R .hyp.bss -R .hyp.rodata \
+              -R .hyp.event_ids -R .hyp.patchable_function_entries \
+              -R .hyp.data temproot.ko; cp temproot.ko \
+              /proj/app/src/main/jni/ko/temproot-android12-5.10.ko; make clean'
 
       - name: Download Samsung DirtyFrag LKMs
         env:
           GHOSTSAM_COMMIT: c82a87481d3f36f9d46d0cae163d5111278dc0a2
         run: |
           mkdir -p app/src/main/jni/ko
-          for kmi in \
-            android12-5.10 \
-            android13-5.10 \
-            android13-5.15 \
-            android14-5.15 \
-            android14-6.1 \
-            android15-6.6 \
-            android16-6.12 \
-            android17-6.18; do
-            curl --fail --silent --show-error --location \
-              "https://raw.githubusercontent.com/MocLG/GhostSam/${GHOSTSAM_COMMIT}/app/app/src/main/assets/payloads/dirtyfrag/dfr_lkm-${kmi}.ko" \
-              --output "app/src/main/jni/ko/dfr_lkm-${kmi}.ko"
-          done
+          curl --fail --silent --show-error --location \
+            "https://raw.githubusercontent.com/MocLG/GhostSam/${GHOSTSAM_COMMIT}/app/app/src/main/assets/payloads/dirtyfrag/dfr_lkm-android12-5.10.ko" \
+            --output app/src/main/jni/ko/dfr_lkm-android12-5.10.ko
 
       - uses: actions/setup-java@v6
         with:
@@ -112,32 +71,3 @@ jobs:
         with:
           name: TemporaryRoot
           path: app/build/outputs/apk/release/*.apk
-
-      # Pushing a v* tag publishes a final GitHub release with the APK attached.
-      - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: app/build/outputs/apk/release/*.apk
-          generate_release_notes: true
-
-      # Every push to master also republishes a rolling "prerelease" build:
-      # the previous prerelease tag and release are deleted so the new one is
-      # always the latest master. v* tag releases above are untouched.
-      - name: Reset rolling prerelease
-        if: github.ref == 'refs/heads/master'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git push origin :refs/tags/prerelease 2>/dev/null || true
-          gh release delete prerelease --yes 2>/dev/null || true
-
-      - name: Publish prerelease
-        if: github.ref == 'refs/heads/master'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: prerelease
-          files: app/build/outputs/apk/release/*.apk
-          prerelease: true
-          make_latest: false
-          generate_release_notes: true
