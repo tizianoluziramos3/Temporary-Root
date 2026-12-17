@@ -64,6 +64,25 @@ jobs:
           merge-multiple: true
           path: app/src/main/jni/ko/
 
+      - name: Download Samsung DirtyFrag LKMs
+        env:
+          GHOSTSAM_COMMIT: c82a87481d3f36f9d46d0cae163d5111278dc0a2
+        run: |
+          mkdir -p app/src/main/jni/ko
+          for kmi in \
+            android12-5.10 \
+            android13-5.10 \
+            android13-5.15 \
+            android14-5.15 \
+            android14-6.1 \
+            android15-6.6 \
+            android16-6.12 \
+            android17-6.18; do
+            curl --fail --silent --show-error --location \
+              "https://raw.githubusercontent.com/MocLG/GhostSam/${GHOSTSAM_COMMIT}/app/app/src/main/assets/payloads/dirtyfrag/dfr_lkm-${kmi}.ko" \
+              --output "app/src/main/jni/ko/dfr_lkm-${kmi}.ko"
+          done
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
