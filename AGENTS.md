@@ -13,7 +13,7 @@ Java orchestration + native binaries + LKM (DirtyFrag only) + a vendored C++ cor
 - `make` — full release: builds all DirtyFrag LKMs in podman DDK containers, runs `:app:assembleRelease`, copies to `out/TemporaryRoot.apk`. Requires exported `SIGNING_PASS` and `SIGNING_ALIAS`; `keystore.jks` / `signing.properties` are generated and gitignored. Needs bash + podman (Linux/WSL/macOS).
 - `./gradlew :app:assembleDebug` — APK only. Works on Windows, but needs prebuilt `app/src/main/jni/ko/*.ko`; CMake `.incbin`s all eight and the build fails if any are missing. `make clean` deletes them.
 - `./gradlew :app:assembleRelease` without `signing.properties` silently falls back to debug signing.
-- JDK 21 (`gradle/gradle-daemon-jvm.properties`), compileSdk/targetSdk 37, minSdk 32, `arm64-v8a` only. Version `2.0`, `versionCode 5`.
+- JDK 21 (`gradle/gradle-daemon-jvm.properties`), compileSdk/targetSdk 37, minSdk 31, `arm64-v8a` only. Version `2.0`, `versionCode 5`.
 - The app has no tests. `profile-core` has one (`ProfileCompilerTest`); run `:profile-core:test` after touching the compiler. Everything else is verified by `assemble` plus a device run.
 - `make` derives `DDK_IMAGE`/`DDK_RELEASE` by parsing the `image:` line in `.github/workflows/build.yml` — update the workflow, not the Makefile, when bumping the DDK.
 - CI (`.github/workflows/build.yml`) builds a signed release from secrets `KEYSTORE_BASE64` / `KEYSTORE_PASSWORD` / `KEY_ALIAS`, and falls back to debug signing when they are absent. Pushing a `v*` tag publishes a GitHub release.
